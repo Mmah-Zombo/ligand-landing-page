@@ -12,21 +12,32 @@ const journeySteps = [...document.querySelectorAll('.journey-step')];
 const journeyDiagram = document.querySelector('.journey-diagram');
 const journeyTrack = document.querySelector('.journey-scroll-track');
 const journeyPanel = document.querySelector('.journey-panel');
-const journeyCopy = [
-  { title: 'Company policies', label: 'COMPANY POLICIES', detail: 'Handbooks · Internal guidance' },
-  { title: 'Products & services', label: 'PRODUCT KNOWLEDGE', detail: 'Offerings · Company documents' },
-  { title: 'Team processes', label: 'TEAM PROCESSES', detail: 'Instructions · Shared knowledge' },
-  { title: 'Approved websites', label: 'APPROVED WEBSITES', detail: 'Optional search · Selected domains' },
+const journeyImages = [
+  'assets/illustrations/company-policy.jpg',
+  'assets/illustrations/product-services.jpg',
+  'assets/illustrations/team-processes.jpg',
+  'assets/illustrations/approved-websites.jpg',
 ];
+journeyImages.forEach((src) => { const preload = new Image(); preload.src = src; });
+const journeyImage = document.querySelector('.journey-illustration');
+let journeyImageTimer = 0;
 function activateJourneyStep(index) {
+  const next = String(index);
+  const changed = journeyDiagram.dataset.active !== next;
   journeySteps.forEach((step, stepIndex) => {
     const active = stepIndex === index;
     step.classList.toggle('active', active);
     step.setAttribute('aria-pressed', String(active));
   });
-  journeyDiagram.dataset.active = String(index);
-  document.querySelector('.stack-label').textContent = journeyCopy[index].label;
-  document.querySelector('.stack-sub').textContent = journeyCopy[index].detail;
+  journeyDiagram.dataset.active = next;
+  if (changed && journeyImage) {
+    window.clearTimeout(journeyImageTimer);
+    journeyImage.classList.remove('is-visible');
+    journeyImageTimer = window.setTimeout(() => {
+      journeyImage.src = journeyImages[index];
+      requestAnimationFrame(() => journeyImage.classList.add('is-visible'));
+    }, 160);
+  }
 }
 
 function getJourneyTravelDistance() {
@@ -36,7 +47,6 @@ function getJourneyTravelDistance() {
 
 journeySteps.forEach((step, index) => {
   step.addEventListener('click', () => {
-    activateJourneyStep(index);
     if (window.innerWidth > 700 && journeyTrack && journeyPanel) {
       const trackTop = journeyTrack.getBoundingClientRect().top + window.scrollY;
       const stopCount = Math.max(1, journeySteps.length - 1);
@@ -44,6 +54,8 @@ journeySteps.forEach((step, index) => {
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
       history.replaceState(null, '', `#step-${index + 1}`);
       window.scrollTo({ top: trackTop + targetOffset + 12, behavior });
+    } else {
+      activateJourneyStep(index);
     }
   });
 });
@@ -63,6 +75,17 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 window.addEventListener('resize', syncJourneyStepToScroll);
 syncJourneyStepToScroll();
+
+if ('IntersectionObserver' in window && journeySteps.length) {
+  const mobileJourneyObserver = new IntersectionObserver((entries) => {
+    if (window.innerWidth > 700) return;
+    const visibleStep = entries
+      .filter((entry) => entry.isIntersecting)
+      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+    if (visibleStep) activateJourneyStep(Number(visibleStep.target.dataset.step));
+  }, { rootMargin: '-35% 0px -35% 0px', threshold: [0, .25, .5, .75] });
+  journeySteps.forEach((step) => mobileJourneyObserver.observe(step));
+}
 
 const testimonials = [
   {
