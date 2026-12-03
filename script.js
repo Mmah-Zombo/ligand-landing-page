@@ -12,6 +12,7 @@ const journeySteps = [...document.querySelectorAll('.journey-step')];
 const journeyDiagram = document.querySelector('.journey-diagram');
 const journeyTrack = document.querySelector('.journey-scroll-track');
 const journeyPanel = document.querySelector('.journey-panel');
+const journeyStickyTop = 94;
 const journeyImages = [
   'assets/illustrations/company-policy.png',
   'assets/illustrations/product-services.png',
@@ -22,6 +23,7 @@ journeyImages.forEach((src) => { const preload = new Image(); preload.src = src;
 const journeyImage = document.querySelector('.journey-illustration');
 let journeyImageTimer = 0;
 function activateJourneyStep(index) {
+  if (!journeySteps[index] || !journeyDiagram) return;
   const next = String(index);
   const changed = journeyDiagram.dataset.active !== next;
   journeySteps.forEach((step, stepIndex) => {
@@ -33,47 +35,44 @@ function activateJourneyStep(index) {
   if (changed && journeyImage) {
     window.clearTimeout(journeyImageTimer);
     journeyImage.classList.remove('is-visible');
+    const imageDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 80;
     journeyImageTimer = window.setTimeout(() => {
       journeyImage.src = journeyImages[index];
       requestAnimationFrame(() => journeyImage.classList.add('is-visible'));
-    }, 40);
+    }, imageDelay);
   }
 }
-
-function getJourneyTravelDistance() {
-  if (!journeyTrack || !journeyPanel) return 0;
-  return Math.max(0, journeyTrack.offsetHeight - journeyPanel.offsetHeight);
-}
-
 journeySteps.forEach((step, index) => {
   step.addEventListener('click', () => {
     if (window.innerWidth > 700 && journeyTrack && journeyPanel) {
       const trackTop = journeyTrack.getBoundingClientRect().top + window.scrollY;
-      const stopCount = Math.max(1, journeySteps.length - 1);
-      const targetOffset = getJourneyTravelDistance() * (index / stopCount);
+      const travelDistance = Math.max(0, journeyTrack.offsetHeight - journeyPanel.offsetHeight);
+      const stepProgress = index / Math.max(1, journeySteps.length - 1);
       const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      history.replaceState(null, '', `#step-${index + 1}`);
-      window.scrollTo({ top: trackTop + targetOffset + 12, behavior });
+      window.scrollTo({ top: trackTop - journeyStickyTop + travelDistance * stepProgress, behavior });
     } else {
       activateJourneyStep(index);
+      step.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
     }
+    history.replaceState(null, '', `#step-${index + 1}`);
   });
 });
+activateJourneyStep(0);
 
 let journeyScrollFrame = 0;
 function syncJourneyStepToScroll() {
   journeyScrollFrame = 0;
-  if (!journeyTrack || !journeyPanel || window.innerWidth <= 700) return;
-  const trackTop = journeyTrack.getBoundingClientRect().top;
-  const travelDistance = getJourneyTravelDistance();
-  const progress = travelDistance ? Math.max(0, Math.min(1, -trackTop / travelDistance)) : 0;
-  const index = Math.round(progress * Math.max(0, journeySteps.length - 1));
+  if (window.innerWidth <= 700 || !journeyTrack || !journeyPanel || !journeySteps.length) return;
+  const travelDistance = Math.max(1, journeyTrack.offsetHeight - journeyPanel.offsetHeight);
+  const progress = Math.max(0, Math.min(1, (journeyStickyTop - journeyTrack.getBoundingClientRect().top) / travelDistance));
+  const index = Math.round(progress * (journeySteps.length - 1));
   activateJourneyStep(index);
 }
-window.addEventListener('scroll', () => {
+function requestJourneyScrollSync() {
   if (!journeyScrollFrame) journeyScrollFrame = requestAnimationFrame(syncJourneyStepToScroll);
-}, { passive: true });
-window.addEventListener('resize', syncJourneyStepToScroll);
+}
+window.addEventListener('scroll', requestJourneyScrollSync, { passive: true });
+window.addEventListener('resize', requestJourneyScrollSync);
 syncJourneyStepToScroll();
 
 if ('IntersectionObserver' in window && journeySteps.length) {
@@ -83,7 +82,7 @@ if ('IntersectionObserver' in window && journeySteps.length) {
       .filter((entry) => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (visibleStep) activateJourneyStep(Number(visibleStep.target.dataset.step));
-  }, { rootMargin: '-25% 0px -25% 0px', threshold: [0, .2, .4, .6, .8] });
+  }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, .2, .4, .6, .8] });
   journeySteps.forEach((step) => mobileJourneyObserver.observe(step));
 }
 
@@ -115,12 +114,58 @@ function renderTestimonial() {
 function changeSlide(direction) {
   activeTestimonial = (activeTestimonial + direction + testimonials.length) % testimonials.length;
   const stage = document.querySelector('.testimonial-stage');
-  stage.animate([{ opacity: .25, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: 'ease-out' });
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    stage.animate([{ opacity: .25, transform: 'translateY(8px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 360, easing: 'ease-out' });
+  }
   renderTestimonial();
 }
 document.querySelector('.slide-prev').addEventListener('click', () => changeSlide(-1));
 document.querySelector('.slide-next').addEventListener('click', () => changeSlide(1));
 renderTestimonial();
+
+const securityTrack = document.querySelector('.security-deck-track');
+const securityDeck = document.querySelector('.security-list');
+const securityCards = [...document.querySelectorAll('.security-card')];
+const securityStickyTop = () => window.innerWidth <= 700 ? 80 : 112;
+let securityScrollFrame = 0;
+function syncSecurityDeck() {
+  securityScrollFrame = 0;
+  if (!securityTrack || !securityDeck || !securityCards.length) return;
+  const travelDistance = Math.max(1, securityTrack.offsetHeight - securityDeck.offsetHeight);
+  const trackTop = securityTrack.getBoundingClientRect().top;
+  const rawProgress = Math.max(0, Math.min(1, (securityStickyTop() - trackTop) / travelDistance)) * (securityCards.length - 1);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const progress = reducedMotion ? Math.round(rawProgress) : rawProgress;
+  securityCards.forEach((card, index) => {
+    const relative = index - progress;
+    let y;
+    let scale;
+    let opacity;
+    let rotation;
+    if (relative < 0) {
+      const leaving = Math.min(1, -relative);
+      y = -360 * leaving;
+      scale = 1 - .035 * leaving;
+      opacity = 1 - leaving;
+      rotation = -1.6 * leaving;
+    } else {
+      const waiting = Math.min(2, relative);
+      y = 14 * waiting;
+      scale = 1 - .025 * waiting;
+      opacity = 1;
+      rotation = .15 * waiting;
+    }
+    card.style.transform = 'translate3d(0, ' + y + 'px, 0) scale(' + scale + ') rotate(' + rotation + 'deg)';
+    card.style.opacity = String(opacity);
+    card.style.pointerEvents = relative < 0 ? 'none' : 'auto';
+  });
+}
+function requestSecurityDeckSync() {
+  if (!securityScrollFrame) securityScrollFrame = requestAnimationFrame(syncSecurityDeck);
+}
+window.addEventListener('scroll', requestSecurityDeckSync, { passive: true });
+window.addEventListener('resize', requestSecurityDeckSync);
+syncSecurityDeck();
 
 const header = document.querySelector('.site-header');
 const menuButton = document.querySelector('.menu-toggle');

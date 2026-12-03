@@ -4,50 +4,57 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#17243c">
   <meta name="description" content="Ligand helps your team find answers from company documents and approved websites.">
   <title>Ligand — Your company knowledge assistant</title>
-  <link rel="preconnect" href="https://framerusercontent.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <div class="announcement"><a href="#">Company knowledge, ready when your team needs it. <span
-        aria-hidden="true">→</span></a></div>
+  <div class="announcement"><a href="#product">A better way to find what your team already knows <span
+        aria-hidden="true">↗</span></a></div>
   <header class="site-header">
-    <a class="brand brand-wordmark" href="#top" aria-label="Ligand home">LIGAND</a>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#product">Product</a><a href="#solutions">Use Cases</a><a href="#customers">Coming Soon</a><a
-        href="#security">Access Controls</a>
+    <a class="brand brand-wordmark" href="#top" aria-label="Ligand home"><img class="brand-mark"
+        src="assets/illustrations/iso-mark.svg" alt=""><span>LIGAND</span></a>
+    <nav class="main-nav" id="main-menu" aria-label="Main navigation">
+      <a href="#product">Product</a><a href="#solutions">Use cases</a><a href="#customers">Roadmap</a><a
+        href="#security">Access</a>
     </nav>
-    <div class="header-actions"><a class="button button-dark button-small" href="#">Book A Demo<span>→</span></a></div>
-    <button class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    <div class="header-actions"><a class="button button-dark button-small" href="https://calendly.com/meet-tyler/30min">Book a demo<span>↗</span></a></div>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false"><span></span><span></span></button>
   </header>
   <main id="top">
     <section class="hero">
-      <img class="hero-architecture" src="assets/hero-isometric.jpg" alt="">
-      <div class="hero-copy">
-        <h1>Get accurate company answers In seconds</h1>
-        <p>No more searching drives or interrupting colleagues. Give your team one place to ask questions and get
-          answers from company documents and approved company websites.</p>
-        <a class="button button-dark" href="#">Book a Demo <span>→</span></a>
+      <div class="hero-backdrop" aria-hidden="true">
+        <img class="hero-architecture" src="assets/hero-isometric.jpg" alt="">
       </div>
-      <div class="conversation conversation-agent" aria-label="Example conversation">
-        <div class="bubble-brand"><b class="mini-mark">A</b><span>Ligand</span><time>1:13 PM</time></div>
-        <p>I found the relevant guidance in your company documents. Here’s the section that answers your question.</p>
+      <div class="hero-copy">
+        <span class="eyebrow hero-eyebrow"><img src="assets/illustrations/iso-mark.svg" alt="">Your company knowledge assistant</span>
+        <h1>Get accurate company answers<br><em>In seconds.</em></h1>
+        <p>No more searching drives or interrupting colleagues. Give your team one place to ask questions and get answers from company documents and, when enabled, approved company websites.</p>
+        <a class="button button-dark" href="https://calendly.com/meet-tyler/30min">Book a demo<span>↗</span></a>
+        <p class="hero-note"><span class="status-dot"></span> Grounded in your team’s sources</p>
+      </div>
+      <div class="conversation conversation-agent" role="note" aria-label="Example assistant answer">
+        <div class="bubble-brand"><b class="mini-mark">L</b><span>Ligand</span><time>1:13 PM</time></div>
+        <p>I found the travel policy. Here’s the section on eligible expenses.</p>
       </div>
       <div class="conversation conversation-customer">
         <div class="bubble-brand"><span class="avatar">T</span><span>Team member</span><time>1:14 PM</time></div>
-        <p>Where can I find our current travel policy?</p>
+        <p>Hi Ligand, what does our travel policy say about meals?</p>
       </div>
     </section>
 
-    <section class="logo-strip" aria-label="Company information">
+    <section class="logo-strip" aria-label="Knowledge sources and team tools">
       <div class="logo-track">
-        <img src="assets/illustrations/iso-documents.svg" alt=""><img src="assets/illustrations/iso-integrations.svg"
-          alt=""><img src="assets/illustrations/iso-support.svg" alt=""><img
-          src="assets/illustrations/iso-dashboard.svg" alt=""><img src="assets/illustrations/iso-access.svg" alt="">
+        <span class="rail-label">One place for</span>
+        <span class="rail-item"><img src="assets/illustrations/iso-documents.svg" alt="">Company documents</span>
+        <span class="rail-item"><img src="assets/illustrations/iso-integrations.svg" alt="">Approved websites</span>
+        <span class="rail-item"><img src="assets/illustrations/iso-support.svg" alt="">Team processes</span>
+        <span class="rail-item"><img src="assets/illustrations/iso-dashboard.svg" alt="">Product guidance</span>
+        <span class="rail-item"><img src="assets/illustrations/iso-access.svg" alt="">Department access</span>
       </div>
     </section>
 
@@ -66,7 +73,7 @@
                 alt="">Conversational</span>
             <h3>Ask questions in plain language</h3>
             <p>Staff can ask questions and follow up in a saved conversation, with answers drawn from the company
-              knowledge available to them.</p><a class="text-link" href="#">Get Started <span>→</span></a>
+              knowledge available to them.</p><a class="text-link" href="https://calendly.com/meet-tyler/30min">Get started <span>↗</span></a>
           </div>
           <div class="feature-visual"><img src="assets/illustrations/iso-documents.svg" alt="">
             <div class="feature-demo" aria-hidden="true">
@@ -87,8 +94,8 @@
                 alt="">Grounded in your sources</span>
             <h3>Answers from company knowledge</h3>
             <p>Responses use information from documents an administrator uploads. If website search is enabled, the
-              assistant can also use approved company domains.</p><a class="text-link" href="#">Get Started
-              <span>→</span></a>
+              assistant can also use approved company domains.</p><a class="text-link" href="https://calendly.com/meet-tyler/30min">Get started
+              <span>↗</span></a>
           </div>
           <div class="feature-visual"><img src="assets/illustrations/iso-integrations.svg" alt="">
             <div class="feature-demo feature-demo-checklist" aria-hidden="true">
@@ -109,7 +116,7 @@
                 alt="">Admin-managed</span>
             <h3>Keep access in the right hands</h3>
             <p>Administrators create staff accounts, assign department access, and control which documents are available
-              to each team.</p><a class="text-link" href="#">Get Started <span>→</span></a>
+              to each team.</p><a class="text-link" href="https://calendly.com/meet-tyler/30min">Get started <span>↗</span></a>
           </div>
           <div class="feature-visual"><img src="assets/illustrations/iso-access.svg" alt="">
             <div class="feature-demo feature-demo-compliance" aria-hidden="true">
@@ -172,7 +179,7 @@
             class="slide-next" aria-label="Next upcoming feature">→</button></div>
       </div>
       <div class="testimonial-stage reveal">
-        <div class="testimonial-content"><span class="quote-mark">✦</span>
+        <div class="testimonial-content"><span class="quote-mark">“</span>
           <p class="quote"></p>
           <div class="testimonial-person"><img class="portrait" src="" alt="">
             <div>
@@ -181,7 +188,7 @@
             </div>
           </div>
         </div>
-        <div class="testimonial-brand"><span class="brand-lines"></span><img class="customer-brand" src="" alt=""></div>
+        <div class="testimonial-brand"><img class="customer-brand" src="" alt=""></div>
       </div>
     </section>
 
@@ -192,30 +199,32 @@
               access is managed</span>
             <h2>Company knowledge,<br>under your control</h2>
           </div>
-          <div class="security-list">
-            <article class="security-card"><span class="security-icon">◇</span>
-              <div>
-                <h3>Admin-managed accounts</h3>
-                <p>Administrators create staff accounts, with public registration off by default.</p>
-              </div>
-            </article>
-            <article class="security-card"><span class="security-icon">▤</span>
-              <div>
-                <h3>Department access</h3>
-                <p>Limit selected documents to assigned departments while shared materials remain available to staff.
-                </p>
-              </div>
-            </article>
-            <article class="security-card"><span class="security-icon">◷</span>
-              <div>
-                <h3>Approved sources</h3>
-                <p>Administrators choose uploaded documents and can enable website search for approved domains.</p>
-              </div>
-            </article>
+          <div class="security-deck-track">
+            <div class="security-list" role="group" aria-label="How access is managed">
+              <article class="security-card"><span class="security-icon"><img src="assets/illustrations/iso-access.svg" alt=""></span>
+                <div>
+                  <h3>Admin-managed accounts</h3>
+                  <p>Administrators create staff accounts, with public registration off by default.</p>
+                </div>
+              </article>
+              <article class="security-card"><span class="security-icon"><img src="assets/illustrations/iso-dashboard.svg" alt=""></span>
+                <div>
+                  <h3>Department access</h3>
+                  <p>Limit selected documents to assigned departments while shared materials remain available to staff.
+                  </p>
+                </div>
+              </article>
+              <article class="security-card"><span class="security-icon"><img src="assets/illustrations/iso-websites.svg" alt=""></span>
+                <div>
+                  <h3>Approved sources</h3>
+                  <p>Administrators choose uploaded documents and can enable website search for approved domains.</p>
+                </div>
+              </article>
+            </div>
           </div>
         </div>
       </div>
-      <div class="security-waves" aria-hidden="true"></div>
+      <div class="security-art" aria-hidden="true"></div>
     </section>
 
     <section class="integrations section-wrap">
@@ -254,7 +263,7 @@
     <section class="closing-cta">
       <div class="section-wrap cta-inner reveal">
         <h2>Make company knowledge<br>easier to find.</h2><a class="button button-light"
-          href="https://calendly.com/meet-tyler/30min">Book a Demo <span>→</span></a>
+          href="https://calendly.com/meet-tyler/30min">Book a demo<span>↗</span></a>
         <div class="cta-art"></div>
       </div>
     </section>
@@ -262,11 +271,11 @@
   <footer class="site-footer">
     <div class="footer-background"></div>
     <div class="footer-top section-wrap"><a class="brand brand-wordmark footer-brand" href="#top"
-        aria-label="Ligand home">LIGAND</a>
+        aria-label="Ligand home"><img class="brand-mark" src="assets/illustrations/iso-mark.svg" alt=""><span>LIGAND</span></a>
       <div class="footer-links">
         <div>
-          <h3>Company</h3><a href="#coming-soon">Coming Soon</a><a href="#access-controls">Access Controls</a>
-          <a href="#contact">Contact</a>
+          <h3>Company</h3><a href="#customers">Coming soon</a><a href="#security">Access controls</a>
+          <a href="https://calendly.com/meet-tyler/30min">Contact</a>
         </div>
         <!-- <div>
           <h3>Social</h3><a href="#youtube">Youtube</a><a href="#linkedin">LinkedIn</a><a href="#x">X</a>

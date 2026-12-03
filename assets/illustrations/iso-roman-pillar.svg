@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1260" fill="none">
+  <g stroke="#24354a" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke-width="2" stroke-opacity=".38">
+      <path d="m800 1160-570-285 570-285 570 285-570 285Z"/>
+      <path d="m800 1080-410-205 410-205 410 205-410 205Z"/>
+      <path d="M230 875h1140M390 875l410 205 410-205M800 590v570"/>
+      <path d="m500 875 300 150 300-150M620 875l180 90 180-90"/>
+    </g>
+    <g stroke-width="3.5" stroke-opacity=".82">
+      <!-- Abacus: the broad cap of an Ionic Roman column -->
+      <path d="m800 74 250 126-250 126-250-126L800 74Z"/>
+      <path d="M550 200v66l250 126 250-126v-66M800 326v66"/>
+      <path d="m575 214 225 113 225-113M590 244l210 106 210-106" stroke-opacity=".62"/>
+
+      <!-- Echinus and volutes -->
+      <path d="m800 362 170 84-170 84-170-84 170-84Z"/>
+      <path d="M630 446v43l170 85 170-85v-43M800 530v44"/>
+      <path d="M686 452c-29-20-60-7-60 17 0 16 14 26 29 22 13-4 15-20 4-26-8-4-16 1-16 9M914 452c29-20 60-7 60 17 0 16-14 26-29 22-13-4-15-20-4-26 8-4 16 1 16 9"/>
+      <path d="m700 478 100 50 100-50M728 494l72 36 72-36" stroke-opacity=".62"/>
+
+      <!-- Necking and fluted shaft -->
+      <path d="m800 548 115 57-115 58-115-58 115-57Z"/>
+      <path d="M685 605v44l115 58 115-58v-44M800 663v44"/>
+      <path d="M685 649v257l115 58 115-58V649M800 707v257"/>
+      <path d="M709 661v257M732 673v257M755 684v257M778 696v257M822 696v257M845 684v257M868 673v257M891 661v257" stroke-width="2.5" stroke-opacity=".72"/>
+      <path d="M685 649 800 707l115-58M685 906l115 58 115-58"/>
+
+      <!-- Layered torus and plinth base -->
+      <path d="m800 874 155 78-155 78-155-78 155-78Z"/>
+      <path d="M645 952v42l155 78 155-78v-42M800 1030v42"/>
+      <path d="m800 970 218 108-218 108-218-108 218-108Z"/>
+      <path d="M582 1078v37l218 109 218-109v-37M800 1187v37"/>
+      <path d="m615 1094 185 92 185-92M650 1114l150 75 150-75" stroke-opacity=".62"/>
+    </g>
+  </g>
+  <g fill="#c5a05b" fill-opacity=".84">
+    <circle cx="550" cy="200" r="5"/><circle cx="1050" cy="200" r="5"/>
+    <circle cx="800" cy="74" r="5"/><circle cx="800" cy="1224" r="5"/>
+  </g>
+</svg>
