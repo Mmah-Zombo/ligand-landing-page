@@ -263,11 +263,16 @@
   .hero-copy>p{max-width:340px;font-size:15px;line-height:1.6}
 }
 
-/* Stronger focus state for the use-case steps. */
-.journey-step{opacity:.44;transition:color .35s,opacity .35s,background .35s,box-shadow .35s,transform .35s}
-.journey-step.active{opacity:1;color:#fff;background:linear-gradient(90deg,rgba(211,232,239,.15),rgba(211,232,239,.035));box-shadow:inset 3px 0 #c3e3ec;transform:translateX(7px)}
-.journey-step.active .journey-title{color:#fff;font-weight:500}
-.journey-step.active .journey-description{color:#f1f8fa;opacity:1}
-.journey-step:not(.active):hover{opacity:.72;color:#dce6ea;background:rgba(211,232,239,.045)}
-.journey-step:not(.active):hover .journey-title{color:#e3edf0}
-@media(max-width:700px){.journey-image-frame{width:min(94%,420px)}.journey-step.active{transform:translateX(3px)}}
+/* Keep the active journey point prominent without boxing the entire row. */
+.journey-step{opacity:.68;transition:color .35s,opacity .35s,transform .35s}
+.journey-step.active{opacity:1;background:transparent;box-shadow:none;transform:none}
+.journey-step:not(.active):hover{opacity:.86;background:transparent;transform:none}
+.journey-title{transition:color .3s,font-size .3s,font-weight .3s}
+.journey-step.active .journey-title{font-size:26px;font-weight:500;color:#fff}
+.journey-step.active .journey-description{color:#e7f0f3}
+.journey-step.active .journey-icon{border-color:#d8e8ee;background:rgba(216,232,238,.14)}
+.journey-step.active .journey-icon img{opacity:1}
+.journey-step::before{display:none}
+.journey-image-frame{width:min(92%,620px);aspect-ratio:1;background:transparent;border:0;box-shadow:none;overflow:visible}
+.journey-illustration{height:auto;max-height:min(74vh,760px);object-fit:contain;background:transparent;filter:drop-shadow(0 18px 26px rgba(0,0,0,.12))}
+@media(max-width:700px){.journey-step.active{transform:none}.journey-step.active .journey-title{font-size:23px}.journey-image-frame{width:min(94%,420px)}}

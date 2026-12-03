@@ -13,10 +13,10 @@ const journeyDiagram = document.querySelector('.journey-diagram');
 const journeyTrack = document.querySelector('.journey-scroll-track');
 const journeyPanel = document.querySelector('.journey-panel');
 const journeyImages = [
-  'assets/illustrations/company-policy.jpg',
-  'assets/illustrations/product-services.jpg',
-  'assets/illustrations/team-processes.jpg',
-  'assets/illustrations/approved-websites.jpg',
+  'assets/illustrations/company-policy.png',
+  'assets/illustrations/product-services.png',
+  'assets/illustrations/team-processes.png',
+  'assets/illustrations/approved-websites.png',
 ];
 journeyImages.forEach((src) => { const preload = new Image(); preload.src = src; });
 const journeyImage = document.querySelector('.journey-illustration');
