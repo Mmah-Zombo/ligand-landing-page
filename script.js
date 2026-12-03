@@ -36,7 +36,7 @@ function activateJourneyStep(index) {
     journeyImageTimer = window.setTimeout(() => {
       journeyImage.src = journeyImages[index];
       requestAnimationFrame(() => journeyImage.classList.add('is-visible'));
-    }, 160);
+    }, 40);
   }
 }
 
@@ -83,7 +83,7 @@ if ('IntersectionObserver' in window && journeySteps.length) {
       .filter((entry) => entry.isIntersecting)
       .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (visibleStep) activateJourneyStep(Number(visibleStep.target.dataset.step));
-  }, { rootMargin: '-35% 0px -35% 0px', threshold: [0, .25, .5, .75] });
+  }, { rootMargin: '-25% 0px -25% 0px', threshold: [0, .2, .4, .6, .8] });
   journeySteps.forEach((step) => mobileJourneyObserver.observe(step));
 }
 
