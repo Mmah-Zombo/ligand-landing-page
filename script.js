@@ -8,83 +8,13 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-const journeySteps = [...document.querySelectorAll('.journey-step')];
-const journeyDiagram = document.querySelector('.journey-diagram');
-const journeyTrack = document.querySelector('.journey-scroll-track');
-const journeyPanel = document.querySelector('.journey-panel');
-const journeyStickyTop = 94;
-const journeyImages = [
-  'assets/illustrations/company-policy.png',
-  'assets/illustrations/product-services.png',
-  'assets/illustrations/team-processes.png',
-  'assets/illustrations/approved-websites.png',
-];
-journeyImages.forEach((src) => { const preload = new Image(); preload.src = src; });
-const journeyImage = document.querySelector('.journey-illustration');
-let journeyImageTimer = 0;
-function activateJourneyStep(index) {
-  if (!journeySteps[index] || !journeyDiagram) return;
-  const next = String(index);
-  const changed = journeyDiagram.dataset.active !== next;
-  journeySteps.forEach((step, stepIndex) => {
-    const active = stepIndex === index;
-    step.classList.toggle('active', active);
-    step.setAttribute('aria-pressed', String(active));
-  });
-  journeyDiagram.dataset.active = next;
-  if (changed && journeyImage) {
-    window.clearTimeout(journeyImageTimer);
-    journeyImage.classList.remove('is-visible');
-    const imageDelay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 80;
-    journeyImageTimer = window.setTimeout(() => {
-      journeyImage.src = journeyImages[index];
-      requestAnimationFrame(() => journeyImage.classList.add('is-visible'));
-    }, imageDelay);
-  }
-}
-journeySteps.forEach((step, index) => {
-  step.addEventListener('click', () => {
-    if (window.innerWidth > 700 && journeyTrack && journeyPanel) {
-      const trackTop = journeyTrack.getBoundingClientRect().top + window.scrollY;
-      const travelDistance = Math.max(0, journeyTrack.offsetHeight - journeyPanel.offsetHeight);
-      const stepProgress = index / Math.max(1, journeySteps.length - 1);
-      const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      window.scrollTo({ top: trackTop - journeyStickyTop + travelDistance * stepProgress, behavior });
-    } else {
-      activateJourneyStep(index);
-      step.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
-    }
-    history.replaceState(null, '', `#step-${index + 1}`);
+document.querySelectorAll('.feature-row, .integration-card').forEach((card) => {
+  card.addEventListener('pointermove', (event) => {
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+    card.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
   });
 });
-activateJourneyStep(0);
-
-let journeyScrollFrame = 0;
-function syncJourneyStepToScroll() {
-  journeyScrollFrame = 0;
-  if (window.innerWidth <= 700 || !journeyTrack || !journeyPanel || !journeySteps.length) return;
-  const travelDistance = Math.max(1, journeyTrack.offsetHeight - journeyPanel.offsetHeight);
-  const progress = Math.max(0, Math.min(1, (journeyStickyTop - journeyTrack.getBoundingClientRect().top) / travelDistance));
-  const index = Math.round(progress * (journeySteps.length - 1));
-  activateJourneyStep(index);
-}
-function requestJourneyScrollSync() {
-  if (!journeyScrollFrame) journeyScrollFrame = requestAnimationFrame(syncJourneyStepToScroll);
-}
-window.addEventListener('scroll', requestJourneyScrollSync, { passive: true });
-window.addEventListener('resize', requestJourneyScrollSync);
-syncJourneyStepToScroll();
-
-if ('IntersectionObserver' in window && journeySteps.length) {
-  const mobileJourneyObserver = new IntersectionObserver((entries) => {
-    if (window.innerWidth > 700) return;
-    const visibleStep = entries
-      .filter((entry) => entry.isIntersecting)
-      .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-    if (visibleStep) activateJourneyStep(Number(visibleStep.target.dataset.step));
-  }, { rootMargin: '-40% 0px -40% 0px', threshold: [0, .2, .4, .6, .8] });
-  journeySteps.forEach((step) => mobileJourneyObserver.observe(step));
-}
 
 const testimonials = [
   {
@@ -131,6 +61,14 @@ let securityScrollFrame = 0;
 function syncSecurityDeck() {
   securityScrollFrame = 0;
   if (!securityTrack || !securityDeck || !securityCards.length) return;
+  if (window.innerWidth <= 700) {
+    securityCards.forEach((card) => {
+      card.style.removeProperty('transform');
+      card.style.removeProperty('opacity');
+      card.style.removeProperty('pointer-events');
+    });
+    return;
+  }
   const travelDistance = Math.max(1, securityTrack.offsetHeight - securityDeck.offsetHeight);
   const trackTop = securityTrack.getBoundingClientRect().top;
   const rawProgress = Math.max(0, Math.min(1, (securityStickyTop() - trackTop) / travelDistance)) * (securityCards.length - 1);
