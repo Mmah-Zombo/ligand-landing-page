@@ -8,13 +8,29 @@ const revealObserver = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 document.querySelectorAll('.reveal').forEach((element) => revealObserver.observe(element));
 
-document.querySelectorAll('.feature-row, .integration-card').forEach((card) => {
+document.querySelectorAll('.bento-card, .feature-row, .integration-card').forEach((card) => {
   card.addEventListener('pointermove', (event) => {
     const bounds = card.getBoundingClientRect();
     card.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
     card.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
   });
 });
+
+const hero = document.querySelector('.hero');
+const heroImage = document.querySelector('.hero-architecture');
+if (hero && heroImage && window.matchMedia('(pointer: fine)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  hero.addEventListener('pointermove', (event) => {
+    const bounds = hero.getBoundingClientRect();
+    const x = ((event.clientX - bounds.left) / bounds.width - .5) * -10;
+    const y = ((event.clientY - bounds.top) / bounds.height - .5) * -8;
+    heroImage.style.setProperty('--hero-x', `${x}px`);
+    heroImage.style.setProperty('--hero-y', `${y}px`);
+  });
+  hero.addEventListener('pointerleave', () => {
+    heroImage.style.setProperty('--hero-x', '0px');
+    heroImage.style.setProperty('--hero-y', '0px');
+  });
+}
 
 const testimonials = [
   {
